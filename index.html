@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="drumMachine">
+
+    <header class="topbar">
+      <div class="top-left">
+        <div class="bank">Bank A</div>
+      </div>
+
+      <div class="top-mid">
+        <div class="chip mono" id="activeTabLabel">Pad: --</div>
+      </div>
+
+      <div class="top-right">
+        <label class="masterCtl">
+          <span class="mono">Master</span>
+          <input id="masterVol" type="range" min="0" max="1" step="0.01" value="0.90" />
+        </label>
+      </div>
+    </header>
+
+    <!-- pads -->
+    <section class="padSection">
+      <div class="padGrid" id="padGrid">
+
+        <div class="pad p-red" data-pad="A1" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">A1</span>
+          <button type="button" class="padUpload" data-upload="A1" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="A1" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="A1" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-red" data-pad="A2" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">A2</span>
+          <button type="button" class="padUpload" data-upload="A2" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="A2" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="A2" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-yellow" data-pad="A3" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">A3</span>
+          <button type="button" class="padUpload" data-upload="A3" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="A3" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="A3" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-pink" data-pad="A4" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">A4</span>
+          <button type="button" class="padUpload" data-upload="A4" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="A4" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="A4" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-red" data-pad="B1" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">B1</span>
+          <button type="button" class="padUpload" data-upload="B1" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="B1" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="B1" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-red" data-pad="B2" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">B2</span>
+          <button type="button" class="padUpload" data-upload="B2" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="B2" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="B2" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-yellow" data-pad="B3" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">B3</span>
+          <button type="button" class="padUpload" data-upload="B3" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="B3" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="B3" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-pink" data-pad="B4" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">B4</span>
+          <button type="button" class="padUpload" data-upload="B4" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="B4" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="B4" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-blue" data-pad="C1" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">C1</span>
+          <button type="button" class="padUpload" data-upload="C1" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="C1" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="C1" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-orange" data-pad="C2" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">C2</span>
+          <button type="button" class="padUpload" data-upload="C2" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="C2" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="C2" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-teal" data-pad="C3" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">C3</span>
+          <button type="button" class="padUpload" data-upload="C3" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="C3" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="C3" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-teal" data-pad="C4" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">C4</span>
+          <button type="button" class="padUpload" data-upload="C4" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="C4" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="C4" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-orange" data-pad="D1" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">D1</span>
+          <button type="button" class="padUpload" data-upload="D1" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="D1" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="D1" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-blue" data-pad="D2" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">D2</span>
+          <button type="button" class="padUpload" data-upload="D2" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="D2" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="D2" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-teal" data-pad="D3" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">D3</span>
+          <button type="button" class="padUpload" data-upload="D3" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="D3" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="D3" type="file" accept="audio/*" />
+        </div>
+
+        <div class="pad p-green" data-pad="D4" role="button" tabindex="0">
+          <span class="padName">Empty</span><span class="padSub">D4</span>
+          <button type="button" class="padUpload" data-upload="D4" title="Load sample">⤒</button>
+          <button type="button" class="padDelete" data-delete="D4" title="Delete sample" disabled>✕</button>
+          <input class="padFile" data-file="D4" type="file" accept="audio/*" />
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- KNOBS (always visible) -->
+    <section class="modules">
+      <div class="moduleGrid">
+
+        <div class="module">
+          <div class="moduleTitle">Volume Envelope</div>
+
+          <div class="krow">
+            <div class="kbox">
+              <div class="knob" data-param="env.attack" data-min="0" data-max="1" data-unit="s" data-default="0.10">
+              </div>
+              <div class="klabel">Attack <span class="mono" data-val-for="env.attack"></span></div>
+            </div>
+
+            <div class="kbox">
+              <div class="knob" data-param="env.sustain" data-min="0" data-max="10" data-unit="s" data-default="0.20">
+              </div>
+              <div class="klabel">Sustain <span class="mono" data-val-for="env.sustain"></span></div>
+            </div>
+
+            <div class="kbox">
+              <div class="knob" data-param="env.release" data-min="0" data-max="1" data-unit="s" data-default="0.50">
+              </div>
+              <div class="klabel">Release <span class="mono" data-val-for="env.release"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="moduleTitle">Filter</div>
+          <div class="filterBox">
+            <div class="filterSlider">
+              <div class="filterFill"></div>
+            </div>
+            <div class="filterLabels mono">
+              <div>High Cut</div>
+              <div>Low Cut</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- tune pan volume  -->
+        <div class="sideKnobBlock">
+          <div class="krow">
+            <div class="kbox">
+              <div class="knob" data-param="sample.tune" data-min="-12" data-max="12" data-unit="st" data-default="0">
+              </div>
+              <div class="klabel">Tune <span class="mono" data-val-for="sample.tune"></span></div>
+            </div>
+
+            <div class="kbox">
+              <div class="knob" data-param="sample.pan" data-min="-1" data-max="1" data-unit="" data-default="0"></div>
+              <div class="klabel">Pan <span class="mono" data-val-for="sample.pan"></span></div>
+            </div>
+
+            <!-- solo switch -->
+             <div class="kbox">
+              <button type="button" class="modeBtn" data-param="sample.solo" aria-pressed="false">Solo</button>
+            </div>
+
+            <div class="kbox">
+              <div class="knob" data-param="sample.vol" data-min="0" data-max="1" data-unit="" data-default="1"></div>
+              <div class="klabel">Vol <span class="mono" data-val-for="sample.vol"></span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- seq -->
+    <section class="seqMock">
+      <div class="seqTop">
+        <div class="seqTitle">Sequencer (visual placeholder)</div>
+        <div class="mono seqMeta">1–16 • 4 bars • 1/16 grid</div>
+      </div>
+      <div class="seqGrid">
+        <div class="seqRow"></div>
+        <div class="seqRow"></div>
+        <div class="seqRow"></div>
+        <div class="seqRow"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
