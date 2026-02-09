@@ -252,8 +252,6 @@ body{
   transform-origin: bottom center;
   border-radius:2px;
 }
-.knob.dragging{ filter: drop-shadow(0 0 8px rgba(124,92,255,.35)); }
-
 
 /* boxed knob: knob + label inside one block */
 .krow{

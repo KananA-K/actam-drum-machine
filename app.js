@@ -46,14 +46,12 @@ class AudioEngine {
     this.activePad = null;
   }
 
-  play(padId, buffer, params) {
+  play(padId, buffer, params, solo = false) {
     this.ensure();
     this.resume();
 
-    // mono
-    if (params["sample.solo"]) {
-      this.stop();
-    }
+    // solo
+    if (solo) this.stop();
 
     const c = this.ctx;
 
@@ -161,9 +159,6 @@ const activePadLabelEl = document.getElementById("activeTabLabel");
 const knobEls = Array.from(document.querySelectorAll(".knob[data-param]"));
 const paramMeta = new Map();
 
-//solo
-const soloBtn = document.querySelector('.modeBtn[data-param="sample.solo"]');
-
 // value labels (support multiple)
 const valSpans = new Map();
 document.querySelectorAll("[data-val-for]").forEach((el) => {
@@ -197,41 +192,7 @@ const bank = new PadBank(paramMeta);
 
 let currentPad = null;
 
-
-
-
-function ensureSoloDefault(padId) {
-  const params = bank.getParams(padId);
-  if (typeof params["sample.solo"] !== "boolean") params["sample.solo"] = false;
-  return params;
-}
-
-function renderSoloBtn() {
-  if (!soloBtn) return;
-  if (!currentPad) {
-    soloBtn.setAttribute("aria-pressed", "false");
-    return;
-  }
-  const params = ensureSoloDefault(currentPad);
-  const on = !!params["sample.solo"];
-  soloBtn.setAttribute("aria-pressed", on ? "true" : "false");
-}
-
-soloBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-
-  if (!currentPad) {
-    const first = padGrid.querySelector(".pad[data-pad]")?.dataset.pad;
-    if (first) setActivePad(first);
-    if (!currentPad) return;
-  }
-
-  const params = ensureSoloDefault(currentPad);
-  params["sample.solo"] = !params["sample.solo"];
-  renderSoloBtn();
-});
-
-
+// knobs
 function clamp(x, a, b) {
   return Math.max(a, Math.min(b, x));
 }
@@ -376,15 +337,6 @@ padGrid.addEventListener("click", (e) => {
   playPad(padEl.dataset.pad, padEl);
 });
 
-// keyboard play (Enter/Space)
-padGrid.addEventListener("keydown", (e) => {
-  const padEl = e.target.closest(".pad");
-  if (!padEl) return;
-  if (e.key !== "Enter" && e.key !== " ") return;
-  e.preventDefault();
-  playPad(padEl.dataset.pad, padEl);
-});
-
 // file inputs
 padGrid.querySelectorAll(".padFile").forEach((inp) => {
   inp.addEventListener("change", async (e) => {
@@ -438,12 +390,11 @@ function attachKnobInteraction(knobEl) {
 
   knobEl.addEventListener("pointerdown", (e) => {
     e.preventDefault();
-    knobEl.classList.add("dragging");
     knobEl.setPointerCapture(e.pointerId);
 
     const startY = e.clientY;
     const startN = getNorm();
-    const speed = 0.006;
+    const speed = 0.001;
 
     function onMove(ev) {
       const dy = startY - ev.clientY;
@@ -452,7 +403,6 @@ function attachKnobInteraction(knobEl) {
     }
 
     function onUp(ev) {
-      knobEl.classList.remove("dragging");
       try {
         knobEl.releasePointerCapture(ev.pointerId);
       } catch {}
@@ -488,20 +438,7 @@ function attachKnobInteraction(knobEl) {
 
 knobEls.forEach(attachKnobInteraction);
 
-// sequencer mock (unchanged)
-const rows = document.querySelectorAll(".seqRow");
-rows.forEach((rowEl) => {
-  rowEl.innerHTML = "";
-  for (let i = 0; i < 64; i++) {
-    const step = document.createElement("div");
-    step.className = "seqStep";
-    if (i % 16 === 0) step.classList.add("bar");
-    if (Math.random() < 0.08) step.classList.add("on");
-    rowEl.appendChild(step);
-  }
-});
-
 // init
 const firstPad = padGrid.querySelector(".pad[data-pad]")?.dataset.pad;
-if (firstPad) setActivePad(firstPad);
+setActivePad(firstPad);
 renderAllKnobs();
